@@ -4,6 +4,7 @@ const links = [
   { href: "/#web", label: "Web" },
   { href: "/marca/", label: "Marca" },
   { href: "/audiovisual/", label: "Audiovisual" },
+  { href: "/audiovisual/#audio", label: "Audio" },
   { href: "/#experiencia", label: "Experiencia" },
   { href: "/#contacto", label: "Contacto" },
 ];
@@ -20,7 +21,7 @@ export function SiteHeader() {
         </Link>
         <ul className="flex gap-3 text-sm text-ice sm:gap-6">
           {links.map((l) => (
-            <li key={l.href} className={l.label === "Experiencia" ? "hidden sm:block" : ""}>
+            <li key={l.href} className={l.label === "Experiencia" || l.label === "Audio" ? "hidden sm:block" : ""}>
               <Link href={l.href} className="hover:text-white">
                 {l.label}
               </Link>

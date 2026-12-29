@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { AudioList } from "@/components/AudioList";
 import { Gallery } from "@/components/Gallery";
 import { Chip, Section } from "@/components/Section";
 import { profile } from "@/data/profile";
@@ -13,7 +14,7 @@ import {
   multimediaTools,
   process,
 } from "@/data/multimedia";
-import { getGalleryProjects, type GalleryProject } from "@/lib/portfolio-api";
+import { getAudioProjects, getGalleryProjects, type GalleryProject } from "@/lib/portfolio-api";
 
 export const metadata: Metadata = {
   title: "Productor multimedia — video, motion y diseño",
@@ -35,6 +36,7 @@ function sortForMultimedia(projects: GalleryProject[]): GalleryProject[] {
 
 export default async function AudiovisualPage() {
   const gallery = sortForMultimedia(await getGalleryProjects());
+  const audio = await getAudioProjects();
 
   return (
     <>
@@ -91,6 +93,19 @@ export default async function AudiovisualPage() {
           Más trabajos en Behance ↗
         </a>
       </Section>
+
+      {/* Voz y audio */}
+      {audio.length > 0 && (
+        <Section
+          id="audio"
+          dark
+          eyebrow="Sonido"
+          title="Voz y audio"
+          intro="Locución, cuñas, podcast y diseño sonoro: grabación, edición, limpieza y mezcla. Dale play para escuchar un fragmento."
+        >
+          <AudioList projects={audio} />
+        </Section>
+      )}
 
       {/* Caso destacado */}
       <Section id="caso" eyebrow={`Caso · ${featuredCase.client}`} title={featuredCase.title}>
